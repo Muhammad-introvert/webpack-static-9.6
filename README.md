@@ -1,3 +1,6 @@
+#demo
+https://muhammad-introvert.github.io/webpack-static-9.6/
+
 # Webpack Static Site Starter Kit
 
 ## Требования к проекту
