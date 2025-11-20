@@ -1,0 +1,171 @@
+@use 'variables' as *;
+
+.swiper {
+  width: 100%;
+}
+
+.swiper-pagination {
+  position: static;
+  margin-top: 8px;
+}
+
+.swiper-pagination-bullet {
+  background: #B5B6BC;
+  opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+  background: $color-brand;
+}
+
+/* Мобильные стили для свайперов */
+@media (max-width: $bp-mobile-max) {
+  .logos--mobile,
+  .info--mobile,
+  .prices--mobile {
+    padding: 0 16px 4px;
+  }
+
+  .logos__swiper,
+  .info__swiper,
+  .prices__swiper {
+    padding-bottom: 24px;
+  }
+
+  .logos__slide {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 16px;
+    border-radius: 6px;
+    border: 1px solid $color-border;
+    background-color: $color-bg-soft;
+    min-height: 96px;
+    box-shadow: none;
+  }
+
+  .logos__slide img {
+    max-height: 28px;
+    width: auto;
+  }
+
+  .info__slide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+    border-radius: 6px;
+    border: 1px solid $color-border;
+    background-color: $color-bg-soft;
+    min-height: 160px;
+    box-shadow: none;
+    font-weight: 500;
+  }
+
+  .logos__slide::after,
+  .info__slide::after {
+    content: '';
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg width='8' height='12' viewBox='0 0 8 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.333 1.333L6 6 1.333 10.667' stroke='%23FF3E79' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 12px 12px;
+    position: absolute;
+  }
+
+  .logos__slide::after {
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .info__slide::after {
+    right: 20px;
+    bottom: 20px;
+  }
+
+  .info__link {
+    display: inline-block;
+    padding-right: 48px;
+    color: $color-text;
+    font-weight: 500;
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .prices__slide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+    border-radius: 6px;
+    border: 1px solid $color-border;
+    background-color: $color-bg-soft;
+    min-height: 160px;
+    box-shadow: none;
+  }
+
+  .prices__slide::after {
+    content: '';
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg width='8' height='12' viewBox='0 0 8 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.333 1.333L6 6 1.333 10.667' stroke='%23FF3E79' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 12px 12px;
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+  }
+
+  .prices__slide-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding-right: 48px;
+  }
+
+  .prices__slide-service {
+    font-weight: 600;
+    font-size: 16px;
+    color: $color-text;
+    margin-bottom: 8px;
+  }
+
+  .prices__slide-price,
+  .prices__slide-term {
+    font-size: 14px;
+    color: $color-text-muted;
+  }
+
+  .prices__button {
+    margin-top: 8px;
+    padding: 8px 20px;
+    border-radius: 16px;
+    background-color: $color-brand;
+    color: $color-bg-soft;
+    border: none;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    align-self: flex-start;
+  }
+
+  .brands__title,
+  .devices__title,
+  .prices__title {
+    margin: 0 -16px 16px;
+    padding: 16px;
+    font-size: 16px;
+    text-transform: uppercase;
+    color: $color-text-muted;
+    background: linear-gradient(90deg, $color-bg 0%, rgba(248, 248, 248, 0) 100%);
+  }
+}

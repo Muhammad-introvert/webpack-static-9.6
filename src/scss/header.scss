@@ -1,0 +1,61 @@
+@use 'variables' as *;
+
+.main-header__burger img {
+  width: 40px;
+  height: 40px;
+}
+
+.main-header__logo img {
+  height: 40px;
+  width: auto;
+}
+
+.main-header__divider {
+  width: 2px;
+  height: 32px;
+  background-color: $color-border;
+  border-radius: 1px;
+}
+
+/* Убираем разделитель на мобильной и планшетной версии */
+@media (max-width: $bp-tablet-max) {
+  .main-header__divider {
+    display: none;
+  }
+}
+
+.main-header__icon img {
+  width: 40px;
+  height: 40px;
+}
+
+/* Делаем бургер родителем для псевдоэлемента */
+.main-header__burger {
+  position: relative;
+}
+
+/* Вертикальная линия после бургер-иконки */
+.main-header__burger::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 32px;
+  background-color: $color-divider;
+}
+
+/* Разделитель после третьей иконки на планшете */
+@media (min-width: $bp-tablet) and (max-width: $bp-tablet-max) {
+  .main-header__actions > a:nth-child(3)::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 36px;
+    background-color: $color-divider;
+  }
+}

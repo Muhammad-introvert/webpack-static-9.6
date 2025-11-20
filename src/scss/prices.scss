@@ -1,0 +1,111 @@
+@use 'variables' as *;
+
+.prices {
+  padding: 16px 0;
+}
+
+.prices__title {
+  font-size: 16px;
+  font-weight: normal;
+  text-transform: uppercase;
+  color: $color-text-muted;
+  background-color: $color-bg;
+  padding: 12px 32px 12px 12px;
+  margin-bottom: 16px;
+  border-top: 1px solid $color-border-light;
+}
+
+.prices__table-wrapper {
+  padding: 0 16px;
+}
+
+.prices__table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: $color-bg-soft;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.prices__thead {
+  background-color: $color-bg;
+  color: $color-text-muted;
+  text-align: left;
+}
+
+.prices__header,
+.prices__cell {
+  padding: 16px;
+  font-size: 14px;
+  border-bottom: 1px solid $color-border;
+}
+
+/* Стрелочки только на мобильной версии */
+@media (max-width: $bp-mobile-max) {
+  .prices__tbody .prices__row {
+    position: relative;
+  }
+
+  .prices__tbody .prices__row::after {
+    content: '';
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg width='8' height='12' viewBox='0 0 8 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.333 1.333L6 6 1.333 10.667' stroke='%23FF3E79' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 12px 12px;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.prices__header:last-child {
+  width: 120px;
+}
+
+.prices__cell:nth-child(2),
+.prices__cell:nth-child(3) {
+  width: 15%;
+}
+
+.prices__button {
+  background-color: $color-brand;
+  color: $color-bg-soft;
+  border: none;
+  padding: 4px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: $bp-tablet) and (max-width: $bp-tablet-max) {
+  .prices {
+    padding: 16px 0;
+  }
+
+  .prices__title {
+    padding: 12px 32px 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .prices__table-wrapper {
+    padding: 0 16px;
+  }
+}
+
+/* Мобильная версия - скрываем десктопную, показываем свайпер */
+@media (max-width: $bp-mobile-max) {
+  .prices {
+    display: none;
+  }
+
+  .prices--mobile {
+    display: block;
+  }
+}

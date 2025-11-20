@@ -1,0 +1,61 @@
+@use 'variables' as *;
+
+@font-face {
+  font-family: 'TT Lakes';
+  src: url('../fonts/TTLakes-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'TT Lakes', 'Arial', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+body {
+  background-color: $color-bg;
+  color: $color-text;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: $color-overlay;
+  display: none;
+  z-index: 1040;
+  animation: fadeInOverlay 0.3s;
+}
+
+.overlay.active {
+  display: block;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+// Скрываем мобильные блоки на десктопе/планшете
+.logos--mobile,
+.info--mobile,
+.prices--mobile {
+  display: none;
+}
+
+// Utilities
+.no-scroll { overflow: hidden; }
+.hidden { display: none !important; }
+
+
